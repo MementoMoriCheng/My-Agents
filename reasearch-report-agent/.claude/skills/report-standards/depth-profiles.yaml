@@ -1,0 +1,64 @@
+# 报告深度档位配置 — 由 research-report-agent 阶段一读取，驱动检索量、大纲规模与分章篇幅
+# 路径：skills/report-standards/depth-profiles.yaml
+
+profiles:
+  brief:
+    label: 简报
+    label_en: brief
+    target_chars: [3000, 5000]
+    chapters: [4, 6]
+    subsections_per_chapter: [1, 2]
+    section_chars: [300, 500]
+    web_search_min: 6
+    kb_topK: [3, 5]
+    tables_or_charts_per_chapter: 0
+    multi_chapter_write: false
+
+  standard:
+    label: 标准
+    label_en: standard
+    target_chars: [8000, 15000]
+    chapters: [6, 8]
+    subsections_per_chapter: [2, 3]
+    section_chars: [800, 1500]
+    web_search_min: 10
+    kb_topK: [5, 8]
+    tables_or_charts_per_chapter: 1
+    multi_chapter_write: false
+
+  deep:
+    label: 深度
+    label_en: deep
+    target_chars: [15000, 25000]
+    chapters: [8, 12]
+    subsections_per_chapter: [2, 4]
+    section_chars: [1500, 2500]
+    web_search_min: 15
+    kb_topK: [8, 15]
+    tables_or_charts_per_chapter: 1
+    multi_chapter_write: true
+
+  ultra:
+    label: 超长
+    label_en: ultra
+    target_chars: [40000, 55000]
+    chapters: [12, 18]
+    subsections_per_chapter: [2, 4]
+    section_chars: [2500, 4000]
+    web_search_min: 25
+    kb_topK: [15, 20]
+    tables_or_charts_per_chapter: 1
+    multi_chapter_write: true
+    expand_rounds_if_below_target: 2
+    min_total_before_expand: 40000
+
+# 用户表述 → 档位映射（Agent 推断用）
+aliases:
+  - match: ["5万", "5万字", "五万", "万字", "超长", "行业深度报告", "完整行业报告"]
+    profile: ultra
+  - match: ["深度", "详细", "全面"]
+    profile: deep
+  - match: ["标准", "常规"]
+    profile: standard
+  - match: ["简报", "摘要", "快速"]
+    profile: brief

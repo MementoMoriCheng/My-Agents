@@ -1,0 +1,255 @@
+# 行业 Harness 约束配置
+# 与 industry-profiles.yaml 的 profile key 一一对应。
+# Agent 阶段一～五须加载；delivery_checks.py 按此校验交付物。
+#
+# 字段说明：
+#   required_terms      — 正文至少出现 min_hits 次的术语（专业锚点）
+#   forbidden_terms     — 正文不得出现的用语
+#   required_metrics    — 至少覆盖其中 min_count 项（宜有数据或 [n] 引用）
+#   required_sections   — 章节标题或正文须覆盖的主题词（min_count 个）
+#   citation_rules      — 引用与来源约束
+#   writing_rules       — 写作硬规则（注入 prompt）
+#   delivery_checks     — 交付校验阈值（供脚本使用）
+
+profiles:
+  generic:
+    required_terms:
+      min_total: 0
+      terms: []
+    forbidden_terms:
+      - "据统计（无来源）"
+      - "必将"
+      - "毫无疑问"
+    required_metrics:
+      min_count: 2
+      from_profile: true
+    required_sections:
+      min_count: 3
+      terms: ["市场规模", "竞争", "趋势", "风险"]
+    citation_rules:
+      body_format: "[n]"
+      require_references_section: true
+    writing_rules:
+      - "市场规模等数据须标注 [n] 或注明来源"
+      - "预测须写清假设条件"
+    delivery_checks:
+      min_citations_in_body: 3
+
+  healthcare:
+    required_terms:
+      min_total: 3
+      terms: ["监管", "合规", "医保", "临床", "准入"]
+    forbidden_terms:
+      - "治愈"
+      - "100%有效"
+      - "替代医生"
+      - "神药"
+    required_metrics:
+      min_count: 2
+      from_profile: true
+    required_sections:
+      min_count: 4
+      terms: ["政策", "监管", "市场规模", "竞争", "风险", "医保"]
+    citation_rules:
+      prefer_sources: ["国家卫健委", "国家医保局", "NMPA", "药监局"]
+      require_references_section: true
+    writing_rules:
+      - "疗效表述须引用临床或监管来源，禁止夸大"
+      - "区分药品、器械、服务不同监管路径"
+      - "集采/医保谈判影响须单独分析"
+    delivery_checks:
+      min_citations_in_body: 5
+
+  biopharma:
+    required_terms:
+      min_total: 4
+      terms: ["管线", "临床", "适应症", "审评", "医保", "竞品"]
+    forbidden_terms:
+      - "肯定上市"
+      - "必然获批"
+      - "峰值收入已确定"
+    required_metrics:
+      min_count: 3
+      from_profile: true
+    required_sections:
+      min_count: 4
+      terms: ["管线", "临床", "竞争", "商业化", "医保", "风险"]
+    citation_rules:
+      prefer_sources: ["CDE", "NMPA", "ClinicalTrials", "医保目录"]
+      require_references_section: true
+    writing_rules:
+      - "临床阶段须标明阶段号与主要终点"
+      - "早期管线不得写成确定性销售预测"
+      - "专利与独占期须作为风险项"
+    delivery_checks:
+      min_citations_in_body: 8
+
+  finance:
+    required_terms:
+      min_total: 3
+      terms: ["监管", "风险", "资本", "资产质量", "利率"]
+    forbidden_terms:
+      - "稳赚不赔"
+      - "零风险"
+      - " guaranteed "
+    required_metrics:
+      min_count: 3
+      from_profile: true
+    required_sections:
+      min_count: 4
+      terms: ["监管", "盈利", "风险", "竞争", "资产"]
+    citation_rules:
+      prefer_sources: ["央行", "金融监管", "证监会", "年报"]
+      require_references_section: true
+    writing_rules:
+      - "监管指标使用官方口径（不良率、资本充足率等）"
+      - "区分会计口径与经营口径"
+      - "风险揭示须前置"
+    delivery_checks:
+      min_citations_in_body: 6
+
+  consumer:
+    required_terms:
+      min_total: 3
+      terms: ["渠道", "品牌", "用户", "价格", "复购"]
+    forbidden_terms:
+      - "永久领先"
+      - "全行业第一（无来源）"
+    required_metrics:
+      min_count: 2
+      from_profile: true
+    required_sections:
+      min_count: 3
+      terms: ["渠道", "品牌", "竞争", "用户", "趋势"]
+    citation_rules:
+      prefer_sources: ["公司公告", "财报", "行业协会"]
+      require_references_section: true
+    writing_rules:
+      - "区分线上/线下渠道口径"
+      - "用户数据须说明统计口径（MAU/GMV等）"
+    delivery_checks:
+      min_citations_in_body: 5
+
+  manufacturing:
+    required_terms:
+      min_total: 3
+      terms: ["产业链", "产能", "国产化", "成本", "客户"]
+    forbidden_terms:
+      - "瞬间替代"
+      - "完全自主（无验证依据）"
+    required_metrics:
+      min_count: 2
+      from_profile: true
+    required_sections:
+      min_count: 4
+      terms: ["产业链", "技术", "产能", "竞争", "国产化"]
+    citation_rules:
+      prefer_sources: ["工信部", "招股书", "年报", "专利"]
+      require_references_section: true
+    writing_rules:
+      - "国产化率须说明统计范围"
+      - "产能数据区分规划/建成/爬坡"
+    delivery_checks:
+      min_citations_in_body: 6
+
+  energy:
+    required_terms:
+      min_total: 3
+      terms: ["装机", "政策", "电价", "消纳", "LCOE", "碳"]
+    forbidden_terms:
+      - "无限增长"
+      - "无视消纳"
+    required_metrics:
+      min_count: 2
+      from_profile: true
+    required_sections:
+      min_count: 4
+      terms: ["政策", "装机", "成本", "收益", "区域"]
+    citation_rules:
+      prefer_sources: ["国家能源局", "发改委", "电网"]
+      require_references_section: true
+    writing_rules:
+      - "装机量区分并网/招标/规划"
+      - "项目收益须说明假设（电价、利用小时）"
+    delivery_checks:
+      min_citations_in_body: 6
+
+  internet:
+    required_terms:
+      min_total: 3
+      terms: ["用户", "变现", "留存", "监管", "生态"]
+    forbidden_terms:
+      - "永恒护城河"
+      - "下载量=活跃用户"
+    required_metrics:
+      min_count: 3
+      from_profile: true
+    required_sections:
+      min_count: 4
+      terms: ["用户", "商业模式", "竞争", "监管", "趋势"]
+    citation_rules:
+      prefer_sources: ["公司公告", "QuestMobile", "财报"]
+      require_references_section: true
+    writing_rules:
+      - "用户指标须区分 MAU/DAU/付费用户"
+      - "单位经济模型须拆 ARPU/CAC/LTV"
+    delivery_checks:
+      min_citations_in_body: 6
+
+  policy:
+    required_terms:
+      min_total: 3
+      terms: ["政策", "产业", "实施", "风险", "承载"]
+    forbidden_terms:
+      - "必然成功"
+      - "毫无风险"
+      - "随意排名"
+    required_metrics:
+      min_count: 2
+      from_profile: true
+    required_sections:
+      min_count: 4
+      terms: ["政策", "产业基础", "区域", "招商", "风险", "路径"]
+    citation_rules:
+      prefer_sources: ["国务院", "gov.cn", "发改委", "统计公报"]
+      require_references_section: true
+    writing_rules:
+      - "政策引用须注明文件名称与发布时间"
+      - "产业带动须说明测算依据或标注待补充"
+      - "禁止无依据园区/城市排名"
+    delivery_checks:
+      min_citations_in_body: 8
+
+  defense_software:
+    required_terms:
+      min_total: 6
+      terms: ["软件", "建设", "运用", "制度", "机制", "研发", "计价", "GJB", "管理"]
+    forbidden_terms:
+      - "冰山法则"
+      - "情感需求"
+      - "LTV"
+      - "CAC"
+      - "素材缺失"
+      - "范文"
+    required_metrics:
+      min_count: 2
+      from_profile: true
+    required_sections:
+      min_count: 6
+      terms: ["研发管理", "敏捷计价", "建设模式", "业务管理", "运用", "矛盾", "制度", "缺口"]
+    citation_rules:
+      prefer_sources: ["GJB", "gov.cn", "装备", "军装规", "军事", "81.cn"]
+      require_references_section: true
+      required_doc_types:
+        min_count: 2
+        types: ["条例", "GJB", "规范", "标准", "计价"]
+    writing_rules:
+      - "对策须使用具名「XX制度/XX机制」，每章至少 2 个"
+      - "标准首次出现写全称+文号"
+      - "禁止民用软件产业宏观数据堆砌"
+      - "禁止产品管理/互联网黑话"
+      - "案例须注明公开来源，不编造涉密细节"
+    delivery_checks:
+      min_citations_in_body: 15
+      min_named_mechanisms: 8
+      mechanism_pattern: ".+(制度|机制|办法|规范)"

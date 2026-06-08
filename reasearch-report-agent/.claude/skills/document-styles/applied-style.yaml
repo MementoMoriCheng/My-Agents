@@ -1,0 +1,34 @@
+# 本次参考文档应用约束。
+# 每次进入文档画像模式时由 Agent 覆盖生成；默认状态不参与写作。
+---
+profile_status: empty
+source_profile: ""
+generated_at: ""
+
+structure_constraints:
+  outline: []
+  required_sections: []
+  adjusted_sections: []
+
+tone_constraints:
+  conclusion_first: null
+  sentence_length: ""
+  terminology_density: ""
+  stats_reference:
+    avg_sentence_length_chars: null
+    avg_paragraph_length_chars: null
+
+presentation_constraints:
+  table_density: ""
+  list_usage: ""
+  preferred_chart_types: []
+
+metadata_constraints:
+  required_blocks: []
+
+ignored_reference_content:
+  - 旧数据
+  - 旧公司名
+  - 与本次主题无关的章节
+
+notes: "profile_status 为 generated 且 structure_constraints.outline 非空时，才代表本次应用约束有效。"

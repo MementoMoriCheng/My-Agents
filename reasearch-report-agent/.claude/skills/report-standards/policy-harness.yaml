@@ -1,0 +1,160 @@
+# 研究论证类报告（report_type: policy_argumentation）专用 Harness
+# 与 industry-harness.yaml 按行业叠加；由 delivery_checks.py 加载。
+#
+# 字段说明（与 industry-harness 对齐）：
+#   required_terms        — 正文专业锚点，至少命中 min_total 次（计次可累加）
+#   forbidden_terms       — 正文不得出现的用语（商业研报/营销/占位）
+#   off_topic_terms       — 偏题或串稿残留（通用层）；个案见 workspace/sources/<id>/policy-overrides.yaml
+#   unsourced_stat_patterns — 疑似无来源成效数据的正则
+#   phrase_repeat_limits  — 套话重复上限
+#   required_sections     — 全篇须覆盖的主题词（min_count 个）
+#   required_case_or_standard — 全文至少出现的案例/标准锚点词种数
+#   citation_rules        — 引用与来源偏好（脚本做弱校验）
+#   writing_rules         — 写作硬规则（写入 run-profile.harness_writing_rules，供 Agent）
+#   policy_chapter_keywords — deep/ultra 须覆盖的专题词（可与 subtype 叠加）
+#   delivery_checks       — 交付阈值；部分项由 chapter_packs（ultra）与 bibliography 脚本消费
+#
+# 子类型 subtypes：按 run-profile 的 industry_harness 合并到 policy_argumentation 基线之上。
+
+report_types:
+  policy_argumentation:
+    required_terms:
+      min_total: 8
+      terms: ["制度", "机制", "矛盾", "缺口", "实施", "政策", "论证", "体系"]
+    forbidden_terms:
+      - "冰山法则"
+      - "情感需求"
+      - "LTV"
+      - "CAC"
+      - "素材缺失"
+      - "范文"
+      - "市场规模达"
+      - "竞品份额"
+      - "渗透率"
+      - "必将"
+      - "毫无疑问"
+    off_topic_terms:
+      - "建设方案集锦"
+      - "VIP 下载"
+      - "模板下载"
+      - "毕业设计"
+    unsourced_stat_patterns:
+      - "成功率可提升约"
+      - "成功率从\\d+%提升至"
+      - "提升约\\d+%"
+      - "降低约\\d+%"
+      - "预计可达\\d+%"
+    phrase_repeat_limits:
+      - phrase: "四大制度体系相互衔接"
+        max: 2
+      - phrase: "科学合理的制度机制体系"
+        max: 2
+      - phrase: "为推动.+提供制度保证"
+        max: 2
+        regex: true
+    required_sections:
+      min_count: 5
+      terms: ["矛盾", "现状", "机制", "制度", "缺口", "实施", "结论", "政策"]
+    required_case_or_standard:
+      min_count: 2
+      terms: ["案例", "实践", "GJB", "标准", "条例", "规范"]
+    citation_rules:
+      prefer_sources: ["gov.cn", "国务院", "部委", "条例", "标准", "规范"]
+      require_references_section: true
+      reject_url_fragments:
+        - "fanwen"
+        - "diyifanwen"
+        - "book118"
+        - "baike.baidu"
+    writing_rules:
+      - "论证体采用：问题/矛盾 → 成因 → 制度缺口 → 机制设计 → 实施保障"
+      - "对策须使用具名「XX制度/XX机制/XX办法/XX规范」，禁止仅写抽象口号"
+      - "政策条文、标准号、数据断言须标注正文 [n] 序号"
+      - "禁止商业研报话术（LTV/CAC/渗透率/竞品份额等）"
+      - "禁止无来源的百分比成效宣称"
+      - "案例须四段式：背景—做法—可借鉴点—适用边界；不编造涉密细节"
+    policy_chapter_keywords:
+      - "矛盾"
+      - "制度"
+      - "机制"
+      - "实施"
+    delivery_checks:
+      min_citations_in_body_deep: 10
+      min_citations_in_body_ultra: 15
+      min_bibliography_entries_ultra: 15
+      min_bibliography_entries_deep: 10
+      min_ab_tier_ratio: 0.7
+      min_mechanisms_per_chapter: 2
+      min_cites_per_chapter: 3
+      min_case_or_standard_per_chapter: 1
+      min_named_mechanisms_deep: 4
+      min_named_mechanisms_ultra: 8
+      mechanism_pattern: ".+(制度|机制|办法|规范)"
+
+# 子类型：与 industry-profiles / industry-harness 的 profile key 同名，合并到基线
+subtypes:
+  defense_software:
+    required_terms:
+      min_total: 10
+      terms: ["GJB", "军装规", "研发", "计价", "建设", "运用", "软件", "管理"]
+    off_topic_terms:
+      - "数字住建"
+      - "不动产登记"
+      - "交地即交证"
+      - "JAVAEE"
+      - "B/S模式"
+      - "Hadoop"
+      - "软件业务收入从2010"
+      - "2010年1.3万亿"
+    required_sections:
+      min_count: 6
+      terms: ["研发管理", "敏捷计价", "建设模式", "业务管理", "运用", "GJB"]
+    citation_rules:
+      prefer_sources: ["GJB", "gov.cn", "装备", "军装规", "军事", "81.cn", "计价"]
+      required_doc_types:
+        min_count: 2
+        types: ["条例", "GJB", "规范", "标准", "计价"]
+    writing_rules:
+      - "标准首次出现写全称+文号；后文可简称"
+      - "禁止民用软件产业宏观数据堆砌（如 2010—2020 软件收入曲线）"
+      - "对策章节每章至少 2 个具名制度/机制条目"
+    policy_chapter_keywords:
+      - "研发管理"
+      - "敏捷计价"
+      - "建设模式"
+      - "业务管理"
+      - "运用"
+    phrase_repeat_limits:
+      - phrase: "为推动软件系统建设加速发展提供制度保证"
+        max: 2
+      - phrase: "为推动.+提供制度保证"
+        max: 2
+        regex: true
+    delivery_checks:
+      min_citations_in_body_deep: 10
+      min_citations_in_body_ultra: 15
+      min_named_mechanisms_deep: 6
+      min_named_mechanisms_ultra: 8
+
+  policy:
+    label: 政务政策 / 区域产业论证
+    required_terms:
+      min_total: 6
+      terms: ["政策", "产业", "实施", "风险", "承载", "区域", "招商"]
+    required_sections:
+      min_count: 5
+      terms: ["政策依据", "产业基础", "区域", "风险", "实施路径", "招商"]
+    citation_rules:
+      prefer_sources: ["国务院", "gov.cn", "发改委", "统计公报", "政府工作报告"]
+    writing_rules:
+      - "政策引用须注明文件名称与发布时间"
+      - "产业带动须说明测算依据或标注待核实"
+      - "禁止无依据园区/城市排名"
+    policy_chapter_keywords:
+      - "政策依据"
+      - "产业基础"
+      - "实施路径"
+      - "风险"
+    delivery_checks:
+      min_citations_in_body_deep: 8
+      min_citations_in_body_ultra: 12

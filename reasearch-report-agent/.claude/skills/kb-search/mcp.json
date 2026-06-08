@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "zhice-knowledge": {
+      "url": "http://192.168.1.100:48080/sse"
+    }
+  }
+}

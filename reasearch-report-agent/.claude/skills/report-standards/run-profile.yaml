@@ -1,0 +1,39 @@
+# 本次报告运行时画像。
+# 每次开始新报告时由 research-report-agent 覆盖生成；默认状态不参与写作。
+
+profile_status: empty
+generated_at: ""
+
+input:
+  topic: ""
+  audience: ""
+  use_case: ""
+  depth_profile: ""
+  report_type: industry_research
+
+selected_profiles:
+  industry_profile: generic
+  industry_label: 通用商业分析
+  industry_harness: generic
+  persona_profile: general_business
+  persona_label: 商业分析读者
+
+harness_writing_rules: []
+
+writing_viewpoint: ""
+
+focus_sections: []
+key_metrics: []
+preferred_charts: []
+risk_lens: []
+decision_focus: []
+output_bias: []
+tone: ""
+avoid: []
+
+dynamic_overrides:
+  from_user: []
+  from_reference_document: []
+  from_retrieval: []
+
+notes: "profile_status 为 generated 时，才代表本次画像有效。"

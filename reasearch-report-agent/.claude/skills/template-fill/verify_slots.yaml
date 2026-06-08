@@ -1,0 +1,14 @@
+template_file: E:/Project/report-agent/.claude/skills/template-fill/templates/verify_current.docx
+extracted_at: '2026-05-28'
+slots:
+- id: slot_001
+  raw: '{{market_size}}'
+  label: market_size
+  pattern_type: mustache
+  location:
+    type: paragraph
+    index: 0
+  fill_hint: 根据报告主题填写：market_size，需标注数据来源
+  value: Market size is about 100 units [test source, 2026-05-28]
+  source: test source
+  status: filled

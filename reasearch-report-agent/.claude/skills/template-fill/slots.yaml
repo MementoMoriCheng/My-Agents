@@ -1,0 +1,4 @@
+# 槽位清单 — 由 extract_placeholders.py 自动生成，Agent 在阶段二~四更新 value/source/status
+template_file: skills/template-fill/templates/current.docx
+extracted_at: ""
+slots: []
